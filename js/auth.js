@@ -4,6 +4,7 @@
 
   const client = window.supabaseClient;
   const messageEl = document.getElementById("message");
+
   const showMessage = (message, isError = true) => {
     if (!messageEl) return;
     messageEl.textContent = message;
@@ -26,8 +27,10 @@
     .getElementById("loginForm")
     ?.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+      const email = document.getElementById("email")?.value.trim();
+      const password = document.getElementById("password")?.value;
+      if (!email || !password) return;
+
       showMessage("Signing in…", false);
       const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) return showMessage(error.message);
@@ -38,10 +41,12 @@
     .getElementById("signupForm")
     ?.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+      const email = document.getElementById("email")?.value.trim();
+      const password = document.getElementById("password")?.value;
+      if (!email || !password) return;
       if (password.length < 8)
         return showMessage("Use a password with at least 8 characters.");
+
       showMessage("Creating your student account…", false);
       const { data, error } = await client.auth.signUp({
         email,
@@ -61,14 +66,14 @@
     .getElementById("resetForm")
     ?.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const email = document.getElementById("email").value.trim();
+      const email = document.getElementById("email")?.value.trim();
+      if (!email) return;
+
       const { error } = await client.auth.resetPasswordForEmail(email, {
         redirectTo: location.origin + "/practicals/set-new-password.html",
       });
       showMessage(
-        error
-          ? error.message
-          : "If the account exists, a reset link has been sent.",
+        error ? error.message : "If the account exists, a reset link has been sent.",
         Boolean(error)
       );
     });
@@ -77,9 +82,14 @@
     .getElementById("updatePasswordForm")
     ?.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const password = document.getElementById("password").value;
-      if (password.length < 8)
+      const password = document.getElementById("password")?.value;
+      const confirmation = document.getElementById("confirmPassword")?.value;
+
+      if (password && confirmation && password !== confirmation)
+        return showMessage("Passwords do not match.");
+      if (!password || password.length < 8)
         return showMessage("Use a password with at least 8 characters.");
+
       const { error } = await client.auth.updateUser({ password });
       if (error) return showMessage(error.message);
       showMessage("Password updated. You can now sign in.", false);
