@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration | Pearlshore Academy</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="../js/supabase.js"></script>
+  <script defer src="../js/auth.js"></script>
+</head>
+<body>
+  <main class="auth-card" aria-labelledby="registration-title">
+    <div class="brand">Pearlshore Academy</div>
+    <h1 id="registration-title">Student registration</h1>
+    <p>Create an account to access your practical learning dashboard.</p>
+
+    <form id="signupForm">
+      <label for="email">
+        Email address
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </label>
+
+      <label for="password">
+        Password
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      </label>
+
+      <button type="submit">Create account</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <p>Already registered? <a href="login.html">Sign in</a></p>
+  </main>
+</body>
+</html>
