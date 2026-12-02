@@ -2,6 +2,13 @@
   const c = window.supabaseClient;
   const status = document.getElementById("status");
 
+  if (!c) {
+    if (status) {
+      status.textContent = "Supabase connection unavailable. Please reload and try again.";
+    }
+    return;
+  }
+
   try {
     const {
       data: { session },
