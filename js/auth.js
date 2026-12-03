@@ -70,7 +70,7 @@
       if (!email) return;
 
       const { error } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo: location.origin + "/practicals/set-new-password.html",
+        redirectTo: location.origin + "/practicals/reset-password.html",
       });
       showMessage(
         error ? error.message : "If the account exists, a reset link has been sent.",
