@@ -1,3 +1,7 @@
+:root {
+  --border: #d0d5dd;
+  --heading: #101828;
+}
 
 /* Administrator student-profile table */
 .table-scroll {
